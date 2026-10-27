@@ -22,4 +22,8 @@
     cmp = !git fetch --all && git diff origin master
     lg = !git log --all --graph --pretty=format:\"%C(magenta)%h%Creset -%C(red)%d%Creset %s %C(yellow)(%cr) %C(dim blue)[%an]%Creset\"
     ll = !git log --all --pretty=format:\"%C(magenta)%h%Creset -%C(red)%d%Creset %s %C(yellow)(%cr) %C(dim blue)[%an]%Creset\"
+    ol = !git log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset' --abbrev-commit
     ignored = status --ignored
+[safe]
+	directory = /opt/containers/filgo
+	directory = /opt/healthcheck-lite

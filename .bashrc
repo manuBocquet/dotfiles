@@ -51,12 +51,16 @@ export HISTTIMEFORMAT="%Y-%m-%d %T "
 # export GREP_OPTIONS='--color=always'
 
 # History - don't put duplicate lines or lines starting with space in the history.
-export HISTCONTROL=ignoreboth
+# Ne pas écraser l'historique à la fermeture
+shopt -s histappend
+export HISTCONTROL=ignoredups
 export HISTSIZE=1000
 export HISTFILESIZE=2000
 export HISTCONTROL=erasedups
 export HISTFILE=~/.history_${REAL_USER}
 export HISTIGNORE='ls -l:ls -la:ls:pwd:date:'
+# Ajouter la date et l'heure aux commandes
+export HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S  "
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
