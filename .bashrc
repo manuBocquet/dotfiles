@@ -53,7 +53,7 @@ export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=32:bd=34:cd=34:su=32:sg=32:tw=33:ow
 shopt -s histappend
 # ignoreboth = ignorespace + ignoredups ; erasedups supprime aussi les anciens doublons
 export HISTCONTROL=ignoreboth:erasedups
-export HISTSIZE=1000
+export HISTSIZE=10000
 export HISTFILESIZE=2000
 export HISTFILE=~/.history_${REAL_USER}
 export HISTIGNORE='ls -l:ls -la:ls:pwd:date:'
