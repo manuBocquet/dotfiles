@@ -2,15 +2,7 @@
 	name = Emmanuel Bocquet
 	email = manu@unixdev.ca
 [core]
-	excludesfile = /Users/manu/.gitignore_global
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
-[commit]
-	template = /Users/manu/.stCommitMsg
+	excludesfile = ~/.gitignore_global
 [alias]
     last = log -1 HEAD --stat
     cleanup = ls-files -i -c --exclude-from=.gitignore | xargs git rm --cached
@@ -24,6 +16,8 @@
     ll = !git log --all --pretty=format:\"%C(magenta)%h%Creset -%C(red)%d%Creset %s %C(yellow)(%cr) %C(dim blue)[%an]%Creset\"
     ol = !git log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset' --abbrev-commit
     ignored = status --ignored
-[safe]
-	directory = /opt/containers/filgo
-	directory = /opt/healthcheck-lite
+# Réglages propres à une machine (Sourcetree/template sur le Mac,
+# safe.directory sur un serveur...) : ~/.gitconfig.local, hors dépôt.
+# Inclus en dernier pour pouvoir surcharger ce qui précède ; ignoré s'il n'existe pas.
+[include]
+	path = ~/.gitconfig.local

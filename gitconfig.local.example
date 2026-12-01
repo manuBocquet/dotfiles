@@ -1,0 +1,16 @@
+# Exemples de ~/.gitconfig.local (non versionné), selon la machine.
+
+# --- Mac (Sourcetree) ---
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path =
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[commit]
+	template = ~/.stCommitMsg
+
+# --- Serveur hébergeant filgo / healthcheck-lite ---
+[safe]
+	directory = /opt/containers/filgo
+	directory = /opt/healthcheck-lite

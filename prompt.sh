@@ -13,9 +13,8 @@ function set_bash_prompt(){
   fi
 }
 
-# Tell bash to execute this function just before displaying its prompt.
-PROMPT_COMMAND=set_bash_prompt
-
-# Synchroniser l'historique après chaque commande
-PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+# set_bash_prompt doit être appelée EN PREMIER : sinon $? contient le code de
+# `history -n` (toujours 0) et non celui de la dernière commande tapée.
+# history -a / -n : synchroniser l'historique après chaque commande.
+PROMPT_COMMAND="set_bash_prompt; history -a; history -n"
 

@@ -1,40 +1,46 @@
 #!/bin/bash
+# Installe / met à jour les liens ~/.xxx -> dépôt dotfiles.
+# Appelé par git après chaque pull/merge (core.hooksPath=hooks) et par setup.sh.
+# Idempotent : un lien déjà correct n'est pas touché ; un vrai fichier existant
+# est sauvegardé en .orig (ou .orig.AAAAMMJJ-HHMMSS si .orig existe déjà),
+# jamais supprimé.
 
-PIP="pip3"
+# git lance le hook depuis la racine du dépôt (setup.sh aussi) ; fonctionne
+# aussi avec l'ancien lien .git/hooks -> ../hooks
+DOTDIR="$(git rev-parse --show-toplevel)" || exit 1
+FILES=(.bashrc .bash_profile .bash_aliases .vimrc .gitconfig .tmux.conf)
 
-cd ~
-if [[ -f ".bashrc_local" ]];then
-    source .bashrc_local
-fi
+link_file() {
+    local name="$1"
+    local target="$DOTDIR/$name"
+    local dest="$HOME/$name"
 
-function mkeep {
-    if [[ -L "$1" ]]; then
-        rm "$1"
+    [[ -e "$target" ]] || { echo "  ! $name absent du dépôt, ignoré"; return; }
+
+    # Déjà le bon lien : rien à faire
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$target" ]]; then
+        return
     fi
-    if [[ -e "$1" ]]; then
-        if [[ -f "$1.orig" ]]; then
-            rm "$1"
-        else
-            mv "$1" "$1.orig"
-        fi
+
+    if [[ -L "$dest" ]]; then
+        rm -f "$dest"                                  # ancien lien (ex. relatif)
+    elif [[ -e "$dest" ]]; then
+        local backup="$dest.orig"
+        [[ -e "$backup" ]] && backup="$dest.orig.$(date +%Y%m%d-%H%M%S)"
+        mv "$dest" "$backup"
+        echo "  sauvegarde $dest -> $backup"
     fi
+
+    ln -s "$target" "$dest"
+    echo "  lien $dest -> $target"
 }
 
-function myreplace {
-    file=$1
-    source=$2
-    cd ~
-    mkeep "$1"
-    echo "Set $1"
-    ln -s "$2" "$1"
-}
+echo "dotfiles : vérification des liens ($DOTDIR)"
+for f in "${FILES[@]}"; do
+    link_file "$f"
+done
 
-echo "Apply hooks/post-merge"
-myreplace ".bashrc" "./dotfiles/.bashrc"
-myreplace ".bash_profile" "./dotfiles/.bash_profile"
-myreplace ".bash_aliases" "./dotfiles/.bash_aliases"
-myreplace ".vimrc" "./dotfiles/.vimrc"
-myreplace ".gitconfig" "./dotfiles/.gitconfig"
-myreplace ".tmux.conf" "./dotfiles/.tmux.conf"
+# Dossier d'undo persistant de vim (contenu des fichiers édités : 0700)
+mkdir -p "$HOME/.vimundo" && chmod 700 "$HOME/.vimundo"
 
-source ~/.bashrc
+exit 0

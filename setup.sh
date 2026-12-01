@@ -1,17 +1,17 @@
-#!/bin/sh
+#!/bin/bash
+# Première installation des dotfiles sur une machine :
+#   git clone https://github.com/manuBocquet/dotfiles.git ~/dotfiles && ~/dotfiles/setup.sh
 
-cd ~/dotfiles
+set -e
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-if [[ ! -L ".git/hooks" ]]; then
-    if [[ -e ".git/hooks" ]]; then
-        /bin/mv .git/hooks .git/hooks.orig
-    fi
-    /bin/ln -s ../hooks .git/hooks
-fi
+# Les hooks du dépôt (hooks/post-merge) sont utilisés directement, sans toucher
+# à .git/hooks (git >= 2.9). Un ancien lien .git/hooks -> ../hooks reste valable.
+git config core.hooksPath hooks
 
-/usr/bin/git submodule init
-/usr/bin/git submodule update
+# Même logique que lors d'un pull : liens + sauvegarde des fichiers existants
+./hooks/post-merge
 
-/bin/cp -p .bash* .vimrc .gitconfig .tmux* ~/
-
-source ~/.bashrc
+echo
+echo "Installation terminée. Pour charger la configuration dans ce terminal :"
+echo "    exec bash -l"

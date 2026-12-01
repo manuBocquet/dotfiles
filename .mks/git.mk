@@ -63,7 +63,7 @@ define require_clean
 	  git status --short --untracked-files=no; exit 1; }
 endef
 
-.PHONY: status commit push fetch diff incoming outgoing check conflicts compare which-version pull bump bumppatch git-help _conflicts
+.PHONY: status commit push fetch diff incoming outgoing check conflicts compare which-version pull bump bump-patch bump-minor bump-major git-help _conflicts
 
 git-help:
 	@echo "Cibles git    : status commit push fetch diff incoming pull bump"

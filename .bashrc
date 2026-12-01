@@ -7,8 +7,8 @@ esac
 # Functions divers
 
 function search {
-    local item=$1
-    /usr/bin/find . -type f -exec grep --color='auto' -in "${item}" /dev/null {} \;
+    # Récursif, insensible à la casse, ignore les fichiers binaires (-I)
+    command grep -rIin --color=auto -- "$1" .
 }
 
 function term_title {
@@ -36,27 +36,25 @@ if [[ -f ~/.bash_aliases ]]; then
     . ~/.bash_aliases
 fi
 
-# append to the history file, don't overwrite it
-shopt -s histappend
-
 # Some settings ...
-export TTY=`tty`
-export REAL_USER=`ls -la ${TTY} | awk '{print $3}'`
+# Propriétaire du terminal = vrai utilisateur, même après `sudo su -`
+# (historique séparé par personne pour root). Sans terminal : $USER.
+export TTY=$(tty 2>/dev/null)
+export REAL_USER=$(stat -c %U "$TTY" 2>/dev/null || stat -f %Su "$TTY" 2>/dev/null)
+export REAL_USER=${REAL_USER:-${USER:-$(id -un)}}
 export EDITOR=vim
 
 # https://geoff.greer.fm/lscolors/
 export LSCOLORS='exfxcxdxcxexexcxcxdxdx'
 export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=32:bd=34:cd=34:su=32:sg=32:tw=33:ow=33'
-export HISTTIMEFORMAT="%Y-%m-%d %T "
-# export GREP_OPTIONS='--color=always'
 
 # History - don't put duplicate lines or lines starting with space in the history.
 # Ne pas écraser l'historique à la fermeture
 shopt -s histappend
-export HISTCONTROL=ignoredups
+# ignoreboth = ignorespace + ignoredups ; erasedups supprime aussi les anciens doublons
+export HISTCONTROL=ignoreboth:erasedups
 export HISTSIZE=1000
 export HISTFILESIZE=2000
-export HISTCONTROL=erasedups
 export HISTFILE=~/.history_${REAL_USER}
 export HISTIGNORE='ls -l:ls -la:ls:pwd:date:'
 # Ajouter la date et l'heure aux commandes

@@ -17,6 +17,10 @@ set showmatch
 set nocompatible
 set undofile
 set undodir=~/.vimundo
+" Sans ce dossier, vim n'enregistre AUCUN undo et ne dit rien
+if !isdirectory(expand('~/.vimundo'))
+  call mkdir(expand('~/.vimundo'), 'p', 0700)
+endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => VIM user interface
@@ -77,7 +81,7 @@ map <C-l> <C-W>l
 
 map <Esc>^[^[[C :tabn<CR>
 
-map <silent> <leader><LEFT> :tabnext
+map <silent> <leader><LEFT> :tabnext<CR>
 " Useful mappings for managing tabs
 map <leader>tn :tabnew<cr>
 map <leader>to :tabonly<cr>
@@ -87,10 +91,6 @@ map <leader>t  :tabnext<cr>
 map <leader>s  :sp
 map <leader><up> <C-W><C-K>
 map <leader><down> <C-W><C-J>
-
-" highlighting for any non ascii char.
-syntax match nonascii "[^\x00-\x7F]"
-highlight nonascii guibg=Red ctermbg=2
 
 " Return to last edit position when opening files (You want this!)
 autocmd BufReadPost *
@@ -137,8 +137,8 @@ set statusline+=\ %{''.(&fenc!=''?&fenc:&enc).''}      "Encoding
 set statusline+=\ %{(&bomb?\",BOM\":\"\")}\            "Encoding2
 set statusline+=\ %{&ff}\                              "FileFormat (dos/unix..) 
 set statusline+=%#StatusLine4#
-set statusline+=%{b:branchname}
-set statusline+=%{b:gitstatus}
+set statusline+=%{get(b:,'branchname','')}
+set statusline+=%{get(b:,'gitstatus','')}
 set statusline+=%#StatusLine2#
 set statusline+=\ %=\ row:%l/%L\ (%03p%%)\             "Rownumber/total (%)
 set statusline+=\ col:%03c\                            "Colnr
