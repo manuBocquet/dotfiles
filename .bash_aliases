@@ -22,7 +22,6 @@ alias nodash="sed '/^\ *#/d'"
 alias ssh2="ssh -o ClearAllForwardings=yes"
 alias lost="lsof +L1"
 alias ldu="du -xhd 1"
-
 if [ -x /usr/bin/bat ]; then
     alias cat='bat -n'
 fi
